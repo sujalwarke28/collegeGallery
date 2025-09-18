@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Gallery - Share Your Work</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-images"></i>
+                <span>Student Gallery</span>
+            </div>
+
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="Search posts, users, tags...">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary" id="uploadBtn">
+                    <i class="fas fa-plus"></i>
+                    Upload
+                </button>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <img id="userAvatar" src="" alt="User Avatar" class="user-avatar">
+                    <div class="dropdown">
+                        <a href="#" id="profileLink"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" id="portfolioLink"><i class="fas fa-folder"></i> Portfolio</a>
+                        <a href="#" id="settingsLink"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+                <button class="btn btn-outline" id="loginBtn" style="display: none;">
+                    <i class="fab fa-google"></i>
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="heroSection">
+            <div class="hero-background">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="gradient-orb orb-3"></div>
+            </div>
+
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Student Creative Hub</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-line">Showcase Your</span>
+                        <span class="title-line highlight">Creative Journey</span>
+                    </h1>
+                    <p class="hero-description">
+                        Join thousands of students sharing their art, projects, and creative work.
+                        Get feedback, find inspiration, and build your creative community.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">2.5K+</span>
+                            <span class="stat-label">Students</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">15K+</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Likes</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" id="getStartedBtn">
+                            <i class="fas fa-rocket"></i>
+                            <span>Start Creating</span>
+                        </button>
+                        <button class="btn btn-outline btn-large" id="exploreBtn">
+                            <i class="fas fa-compass"></i>
+                            <span>Explore Gallery</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="media-showcase">
+                        <div class="showcase-item item-1">
+                            <div class="item-preview">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="item-info">
+                                <span class="item-title">Digital Art</span>
+                                <span class="item-author">by @sarah_art</span>
+                            </div>
+                        </div>
+                        <div class="showcase-item item-2">
+                            <div class="item-preview">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="item-info">
+                                <span class="item-title">Short Film</span>
+                                <span class="item-author">by @mike_films</span>
+                            </div>
+                        </div>
+                        <div class="showcase-item item-3">
+                            <div class="item-preview">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="item-info">
+                                <span class="item-title">Original Track</span>
+                                <span class="item-author">by @alex_music</span>
+                            </div>
+                        </div>
+                        <div class="showcase-item item-4">
+                            <div class="item-preview">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="item-info">
+                                <span class="item-title">Web App</span>
+                                <span class="item-author">by @dev_jane</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Tabs -->
+        <section class="filter-section" id="filterSection" style="display: none;">
+            <div class="container">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">
+                        <i class="fas fa-th"></i>
+                        All Posts
+                    </button>
+                    <button class="filter-tab" data-filter="image">
+                        <i class="fas fa-camera"></i>
+                        Photos
+                    </button>
+                    <button class="filter-tab" data-filter="video">
+                        <i class="fas fa-play"></i>
+                        Videos
+                    </button>
+                    <button class="filter-tab" data-filter="audio">
+                        <i class="fas fa-volume-up"></i>
+                        Audio
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="gallery-section" id="gallerySection" style="display: none;">
+            <div class="container">
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Posts will be dynamically loaded here -->
+                </div>
+
+                <div class="loading" id="loadingIndicator" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Loading more posts...</span>
+                </div>
+
+                <button class="btn btn-outline btn-large" id="loadMoreBtn" style="display: none;">
+                    Load More
+                </button>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <section class="empty-state" id="emptyState" style="display: none;">
+            <div class="container">
+                <i class="fas fa-search"></i>
+                <h3>Nothing here yet</h3>
+                <p>Try different search terms or clear your filters</p>
+                <button class="btn btn-primary" id="clearFiltersBtn">Clear Filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Your Work</h3>
+                <button class="modal-close" id="closeUploadModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm" enctype="multipart/form-data" method="post" action="javascript:void(0);"
+                    novalidate>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-upload"></i>
+                        <p>Drop your file here or click to choose</p>
+                        <input type="file" id="fileInput" name="media" accept="image/*,video/*,audio/*" required>
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <span id="fileName"></span>
+                            <span id="fileSize"></span>
+                        </div>
+                        <div class="file-preview" id="filePreview" style="display: none; margin-top: 12px;">
+                            <!-- Preview will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postTitle">What is this?</label>
+                        <input type="text" id="postTitle" placeholder="Give it a name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postDescription">Tell us about it</label>
+                        <textarea id="postDescription" placeholder="What did you make? How did you make it?"
+                            rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postTags">Tags (optional)</label>
+                        <input type="text" id="postTags" placeholder="art, design, project, etc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="postPublic" checked>
+                            <span class="checkmark"></span>
+                            Make this post public
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelUpload">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submitUpload">
+                            <i class="fas fa-share"></i>
+                            Share It
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div class="modal" id="postModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="postModalTitle"></h3>
+                <button class="modal-close" id="closePostModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="post-detail" id="postDetail">
+                    <!-- Post content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Profile</h3>
+                <button class="modal-close" id="closeProfileModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileBio">About you</label>
+                        <textarea id="profileBio" placeholder="What do you like to create?" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileCollege">School</label>
+                        <input type="text" id="profileCollege" placeholder="Where do you go to school?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileMajor">What you study</label>
+                        <input type="text" id="profileMajor" placeholder="Your major or area of interest">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileGraduationYear">Graduation year</label>
+                        <input type="number" id="profileGraduationYear" min="2020" max="2030">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelProfile">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDAIN5Rf8nP_qZqBy68Yxjz_P8epXvx-x8",
+            authDomain: "digital-gallery-e5b98.firebaseapp.com",
+            databaseURL: "https://digital-gallery-e5b98-default-rtdb.firebaseio.com",
+            projectId: "digital-gallery-e5b98",
+            storageBucket: "digital-gallery-e5b98.firebasestorage.app",
+            messagingSenderId: "1094009331834",
+            appId: "1:1094009331834:web:8445f5275c68ee722edbc3",
+            measurementId: "G-6T8Z572Z52"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        // Persist login across reloads to prevent sign-out after actions
+        try { await setPersistence(auth, browserLocalPersistence); } catch (_) { }
+        const provider = new GoogleAuthProvider();
+
+        // Make auth available globally
+        window.auth = auth;
+        window.provider = provider;
+        window.signInWithPopup = signInWithPopup;
+        window.signOut = signOut;
+        window.onAuthStateChanged = onAuthStateChanged;
+    </script>
+
+    <!-- App Scripts -->
+    <script>
+        // Use local backend only when running on localhost
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+            window.API_BASE_URL = 'http://localhost:3000/api';
+        } else {
+            window.API_BASE_URL = '';
+        }
+    </script>
+    <script src="js/auth.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
